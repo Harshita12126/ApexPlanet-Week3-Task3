@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn web development basics with a fun interactive quiz and explore live weather forecasts.">
+  <meta name="theme-color" content="#4338ca">
+  <title>Learn &amp; Check | Quiz and Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Learn and Check home"><span class="brand-mark">✦</span> Learn <span>&amp;</span> Check</a>
+    <nav aria-label="Main navigation">
+      <a href="#quiz">Quiz</a>
+      <a href="#weather">Weather</a>
+      <button id="theme" class="theme-button" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">LEARN SOMETHING NEW TODAY</span>
+        <h1 id="hero-title">Test your web basics, then check the sky.</h1>
+        <p>Challenge yourself with a quick quiz and explore live weather for any city.</p>
+        <div class="hero-pills">
+          <span>🧠 30 questions</span><span>🔀 Fresh rounds</span><span>🌦️ 5-day forecast</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emoji">💡</div><span class="float-star star-one">✦</span><span class="float-star star-two">✧</span></div>
+    </section>
+
+    <div class="content-grid">
+      <section id="quiz" class="card quiz-card" aria-labelledby="quiz-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">PLAY &amp; LEARN</span><h2 id="quiz-title">Web development quiz</h2></div>
+          <span class="heading-icon" aria-hidden="true">🧩</span>
+        </div>
+        <div class="quiz-toolbar">
+          <button id="daily" class="daily-button" type="button">📅 Daily challenge</button>
+          <button id="mute" class="quiet-button" type="button" aria-pressed="false">🔊 Sound on</button>
+        </div>
+        <p id="daily-note" class="daily-note" aria-live="polite"></p>
+        <div class="quiz-status"><p id="progress">Ready when you are</p><p id="timer" class="timer"></p></div>
+        <div class="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="fill"></div></div>
+        <div class="question-area">
+          <span id="topic-tag" class="topic-tag">HTML • CSS • JAVASCRIPT</span>
+          <h3 id="question">Ready to test your skills?</h3>
+          <p id="question-hint" class="question-hint">You will get 20 seconds for each question. Good luck!</p>
+          <div id="options" class="options" aria-label="Answer choices"></div>
+        </div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="quiz-actions"><button id="next" class="primary-button" type="button">Start quiz <span aria-hidden="true">→</span></button><span class="round-note">5 questions · 20 sec each</span></div>
+      </section>
+
+      <section id="weather" class="card weather-card" aria-labelledby="weather-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">YOUR LOCAL FORECAST</span><h2 id="weather-title">Live weather</h2></div>
+          <span class="heading-icon" aria-hidden="true">🌤️</span>
+        </div>
+        <form id="weather-form">
+          <label for="city">Search a city</label>
+          <div class="search-row"><input id="city" name="city" type="text" placeholder="For example, Mumbai" autocomplete="off" required><button id="search" class="primary-button" type="submit">Search</button></div>
+        </form>
+        <div class="chips" aria-label="Popular cities"><button type="button">Mumbai</button><button type="button">Delhi</button><button type="button">Bengaluru</button><button type="button">London</button></div>
+        <div id="result" class="weather-result" aria-live="polite" aria-busy="false">
+          <div class="weather-empty"><span>🌍</span><strong>Your weather, at a glance</strong><p>Search for a city to see current conditions and a five-day forecast.</p></div>
+        </div>
+        <p class="data-credit">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+      </section>
+    </div>
+
+    <section class="feature-strip" aria-label="Website highlights">
+      <div><span>⚡</span><p><strong>Quick learning</strong><small>Five questions per round</small></p></div>
+      <div><span>🏅</span><p><strong>Earn badges</strong><small>Celebrate your progress</small></p></div>
+      <div><span>🌈</span><p><strong>Made for everyone</strong><small>Works across screen sizes</small></p></div>
+    </section>
+  </main>
+
+  <footer><p>Made with <span aria-label="love">♥</span> using HTML, CSS &amp; JavaScript</p><a href="#top">Back to top ↑</a></footer>
+  <div id="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
